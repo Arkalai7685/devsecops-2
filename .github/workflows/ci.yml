@@ -12,7 +12,7 @@ jobs:
       - name: Ejecutar escaneo Semgrep con bloqueo estricto
         run: |
           docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep \
-            semgrep scan --config=p/javascript --config=p/secrets --metrics=off --error
+            semgrep scan --config=p/javascript --config=p/secrets --metrics=off --error /src
   container-security:
     name: 2. SCA - Quality Gate Contenedor (Trivy)
     runs-on: ubuntu-latest
